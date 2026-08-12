@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Satuan ukuran
+     - dp
+            Fungsi              : Ukuran 1 dp setara dengan 1 pixel pada layar dengan kerapatan 160dpi (kepadatan standar atau mdpi)
+            Penggunaan Utama    : Layout komponen (lebar/tinggi tombol, margin, padding, ukuran card, dll).
+            Px                  : dp * (dpi/160)
+            Note                : Masalah "Tombol Mengecil" pada Layar High-Resolution
+
+     - sp
+            Fungsi              : Satuan yang mirip dengan dp, tetapi nilainya juga dipengaruhi oleh preferensi ukuran font yang dipilih pengguna di pengaturan sistem operasi Android mereka.
+            Penggunaan Utama    : Mengatur ukuran teks (text size).
+            Note                : Masalah Aksesibilitas bagi Pengguna Lansia atau Mengalami Gangguan Penglihatan.
+
+     - pt (Points)
+            Fungsi              : Satuan ukuran fisik di mana 1pt setara dengan 1/72 inci dari layar fisik.
+            Penggunaan Utama    : untuk aplikasi yang membutuhkan presisi cetak atau tampilan berbasis dokumen yang ketat.
+            Note                : Masalah Ketidaksesuaian Ukuran Dokumen Fisik.
+
+     - in (Inches) & mm (Millimeters)
+            Fungsi              : Satuan ukuran fisik berbasis inci atau milimeter nyata pada layar.
+            Penggunaan Utama    : Jarang digunakan dalam UI standar.
+            Note                : Masalah Pengukuran Dunia Nyata di Layar.
+
+     - px
+            Fungsi              : Satuan pixel fisik yang sebenarnya ada di layar. 1px adalah 1 titik terkecil di layar HP.
+            Penggunaan Utama    : Biasanya hanya digunakan di kode Java/Kotlin ketika menggambar langsung pada Canvas atau saat memanipulasi gambar bitmap secara presisi.
+            Note                : Masalah Garis Pembatas (Divider) yang Buram.
+
+    - Tips :
+          - Gunakan dp untuk semua urusan tata letak (Layout, Margin, Padding, Width, Height).
+          - Gunakan sp untuk semua urusan teks (Text Size).
+          - Hindari px untuk elemen UI agar aplikasi Anda tidak berantakan saat dibuka di HP yang berbeda merk dan tipe.
+
+-->
+
+    <EditText
+        android:id="@+id/IsiNama"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:ems="10"
+        android:hint="Nama"
+        android:inputType="text"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.200" />
+
+    <EditText
+        android:id="@+id/EmailAddress"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:ems="10"
+        android:hint="Email"
+        android:inputType="textEmailAddress"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.250" />
+
+    <EditText
+        android:id="@+id/NomorHp"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:ems="10"
+        android:hint="No. Hp"
+        android:inputType="phone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.300" />
+
+    <EditText
+        android:id="@+id/Password"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:ems="10"
+        android:hint="Kata Sandi"
+        android:inputType="textPassword"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.350" />
+
+    <!--onClick = digunakan untuk menghubungkan elemen (xml) ke java (java)-->
+    <!--onClick = berfungsi untuk mendeklarasikan nama metode di file Java yang akan dieksekusi secara otomatis ketika pengguna menekan (mengklik) elemen UI tersebut-->
+    <Button
+        android:id="@+id/button"
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#03A9F4"
+        android:gravity="center"
+        android:text="Cek"
+        android:onClick="onRegisterButton"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/Headline"
+        android:layout_width="411dp"
+        android:layout_height="64dp"
+        android:background="@color/blue"
+        android:gravity="center_vertical"
+        android:text="  Masuk"
+        android:textSize="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <TextView
+        android:id="@+id/HasilNama"
+        android:layout_width="200dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="90dp"
+        android:gravity="center_vertical"
+        android:text="Name: "
+        app:layout_constraintEnd_toEndOf="@+id/button"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/button"
+        app:layout_constraintTop_toBottomOf="@+id/button" />
+
+    <TextView
+        android:id="@+id/HasilEmail"
+        android:layout_width="200dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:text="Email: "
+        app:layout_constraintEnd_toEndOf="@+id/HasilNama"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/HasilNama"
+        app:layout_constraintTop_toBottomOf="@+id/HasilNama" />
+
+    <TextView
+        android:id="@+id/HasilNoHp"
+        android:layout_width="200dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:text="No. Hp: "
+        app:layout_constraintEnd_toEndOf="@+id/HasilEmail"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/HasilEmail"
+        app:layout_constraintTop_toBottomOf="@+id/HasilEmail" />
+
+    <TextView
+        android:id="@+id/HasilPassword"
+        android:layout_width="200dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:text="Password: "
+        app:layout_constraintEnd_toEndOf="@+id/HasilNoHp"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="@+id/HasilNoHp"
+        app:layout_constraintTop_toBottomOf="@+id/HasilNoHp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
